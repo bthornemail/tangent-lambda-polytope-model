@@ -1,0 +1,8 @@
+# Tangent-Lambda Repository Ignore Invariants
+*.o
+!.omi/*.o
+*.aux
+*.glob
+*.vo
+*.vos
+*.vok

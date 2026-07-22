@@ -1,0 +1,77 @@
+(omi
+  (identity
+    (sid tangent-lambda-branchless-transform)
+    (title "Tangent Lambda Branchless Transform Registry")
+    (kind geometry.branchless-register-transform)
+    (source "POLYHEDRAL_TYPES.md"))
+  (address
+    (addr tangent-lambda-branchless-transform.self)
+    (locator polyhedral-types.substrate)
+    (binding tangent-lambda-polytope-model.v0))
+  (scope
+    (fs o)
+    (gs pure-geometry)
+    (rs branchless-register-transform)
+    (us tangent-lambda-polytope))
+  (constants
+    (constant omino-local-incidences
+      (symbol ominoLocalIncidences)
+      (type Word64)
+      (value 4320))
+    (constant metatron-pre-closure
+      (symbol metatronPreClosure)
+      (type Word64)
+      (value "0x1D1D1D1D1D1D1D1D")))
+  (context
+    (input activeAxisState
+      (type Word64)
+      (role high-plane-meta-matrix-horizon))
+    (input currentWordContext
+      (type Word64)
+      (mask "0xFFFF")
+      (role bounded-16-bit-word-footprint))
+    (input inboundLambdaToken
+      (type Word64)
+      (role inbound-coordinate-token)))
+  (transform evaluate-tangent-lambda-block
+    (signature
+      (input PolytopeEngineContext)
+      (input Word64)
+      (output PolytopeEngineContext)
+      (output Word64))
+    (incidence
+      (base4320
+        (expr "(rem inboundLambdaToken 4320)"))
+      (surface4320_2
+        (expr "(* base4320 4320)"))
+      (horizon4320_4
+        (expr "(* surface4320_2 4320 4320)")))
+    (torque
+      (leftTorque
+        (expr "(rol64 inboundLambdaToken 1)")
+        (role phase-point-shift))
+      (rightTorque
+        (expr "(ror64 activeAxisState 2)")
+        (role quadrant-alignment-shift)))
+    (blend
+      (blended
+        (expr "(xor leftTorque rightTorque horizon4320_4)")))
+    (closure
+      (nextCoordinate
+        (expr "(xor blended 0x1D1D1D1D1D1D1D1D)")))
+    (state-update
+      (activeAxisState
+        (expr "nextCoordinate"))
+      (currentWordContext
+        (expr "(and nextCoordinate 0xFFFF)"))))
+  (balance
+    (verify-fano-biplane-balance
+      (stdin leech-lattice-24)
+      (stdout lorentzian-lattice-25-1)
+      (stderr zero-polynomial-balance)
+      (expr "(zero? (xor stdin stdout))")))
+  (guardrails
+    (guard no-branch-selection
+      (statement "No if else switch or semantic instruction pointer selection is admitted"))
+    (guard constant-time-coordinate-derivation
+      (statement "All coordinate tracking remains locked to the OMINO Centroid origin in O(1) constant time"))))

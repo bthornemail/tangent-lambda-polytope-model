@@ -1,0 +1,121 @@
+(omi
+  (identity
+    (sid tangent-lambda-polyhedral-vertices)
+    (title "Tangent Lambda Fixed Polyhedral Vertices")
+    (kind geometry.fixed-polyhedral-vertex-definitions)
+    (source "POLYHEDRAL_TYPES.md"))
+  (address
+    (addr tangent-lambda-polyhedral-vertices.self)
+    (locator polyhedral-types.substrate)
+    (binding tangent-lambda-polytope-model.v0))
+  (scope
+    (fs imo)
+    (gs pure-geometry)
+    (rs fixed-vertex-symmetries)
+    (us tangent-lambda-polytope))
+  (tangent-tetrahedron
+    (space user-space)
+    (graph graph)
+    (norm 0)
+    (circumscription
+      (centroid block-design-branch-point)
+      (n-ball fano-plane-pinch-point)
+      (n-sphere fano-plane-projective-point))
+    (vertex v1
+      (constructor Archimedean_1)
+      (family archimedean)
+      (rail 1))
+    (vertex v2
+      (constructor Catalan_1)
+      (family catalan)
+      (rail 1))
+    (vertex v3
+      (constructor Archimedean_2)
+      (family archimedean)
+      (rail 2))
+    (vertex v4
+      (constructor Catalan_2)
+      (family catalan)
+      (rail 2)))
+  (regular-tetrahedron
+    (space local-space)
+    (graph bi-graph)
+    (norm 1)
+    (duality norm-1-projective-duality-invariant)
+    (vertex v1
+      (constructor Cube)
+      (solid cube))
+    (vertex v2
+      (constructor Icosahedron)
+      (solid icosahedron))
+    (vertex v3
+      (constructor Octahedron)
+      (solid octahedron))
+    (vertex v4
+      (constructor Dodecahedron)
+      (solid dodecahedron))
+    (polytope-5-cell
+      (vertex v1
+        (constructor Cell120_1)
+        (solid 120-cell)
+        (rail 1))
+      (vertex v2
+        (constructor Cell600_1)
+        (solid 600-cell)
+        (rail 1))
+      (vertex v3
+        (constructor Cell120_2)
+        (solid 120-cell)
+        (rail 2))
+      (vertex v4
+        (constructor Cell600_2)
+        (solid 600-cell)
+        (rail 2)))
+    (polytope-24-cell
+      (vertex v1
+        (constructor Cell8_1)
+        (solid 8-cell)
+        (rail 1))
+      (vertex v2
+        (constructor Cell16_1)
+        (solid 16-cell)
+        (rail 1))
+      (vertex v3
+        (constructor Cell8_2)
+        (solid 8-cell)
+        (rail 2))
+      (vertex v4
+        (constructor Cell16_2)
+        (solid 16-cell)
+        (rail 2))))
+  (stellated-tetrahedron
+    (space remote-space)
+    (graph multigraph)
+    (norm 2)
+    (duality norm-2-dual-octet-symmetrical-mirror-rails)
+    (rail left
+      (vertex v1
+        (constructor Cube_1)
+        (solid cube))
+      (vertex v2
+        (constructor Icosahedron_1)
+        (solid icosahedron))
+      (vertex v3
+        (constructor Octahedron_1)
+        (solid octahedron))
+      (vertex v4
+        (constructor Dodecahedron_1)
+        (solid dodecahedron)))
+    (rail right
+      (vertex v5
+        (constructor Cube_2)
+        (solid cube))
+      (vertex v6
+        (constructor Icosahedron_2)
+        (solid icosahedron))
+      (vertex v7
+        (constructor Octahedron_2)
+        (solid octahedron))
+      (vertex v8
+        (constructor Dodecahedron_2)
+        (solid dodecahedron)))))

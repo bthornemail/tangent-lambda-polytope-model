@@ -1,0 +1,74 @@
+(omi
+  (identity
+    (sid tangent-lambda-polyhedral-domains)
+    (title "Tangent Lambda Polyhedral Domains")
+    (kind geometry.closed-algebraic-domain-declarations)
+    (source "POLYHEDRAL_TYPES.md"))
+  (address
+    (addr tangent-lambda-polyhedral-domains.self)
+    (locator polyhedral-types.substrate)
+    (binding tangent-lambda-polytope-model.v0))
+  (scope
+    (fs omi)
+    (gs pure-geometry)
+    (rs closed-algebraic-types)
+    (us tangent-lambda-polytope))
+  (centroid
+    (origin "0x00")
+    (azimuth "0 deg")
+    (topology "(Snub (Archimedean . Catalan))"))
+  (jurisdictions
+    (domain tangent-tetrahedron
+      (constructor TangentTetrahedron)
+      (space user-space)
+      (graph graph)
+      (norm 0)
+      (role "Centroid Branch / N-ball Pinch / N-sphere Closure"))
+    (domain regular-tetrahedron
+      (constructor RegularTetrahedron)
+      (space local-space)
+      (graph bi-graph)
+      (norm 1)
+      (role "Norm-1 Projective Duality Invariant"))
+    (domain stellated-tetrahedron
+      (constructor StellatedTetrahedron)
+      (space remote-space)
+      (graph multigraph)
+      (norm 2)
+      (role "Norm-2 Dual-Octet Symmetrical Mirror Rails"))
+    (domain triakis-tetrahedron
+      (constructor TriakisTetrahedron)
+      (space net-space)
+      (graph hypergraph)
+      (norm 4)
+      (role "Norm-4 Remote Horizon")
+      (consistency-slots "4320^4")))
+  (lambda-trinity
+    (core epistemic
+      (constructor EpistemicCore)
+      (lambda "Observer Observations Observers"))
+    (core architectural
+      (constructor ArchitecturalCore)
+      (lambda "Operations Declarations Definitions"))
+    (core logical
+      (constructor LogicalCore)
+      (lambda "CONS CAR CDR"))
+    (core stream
+      (constructor StreamCore)
+      (lambda "STDERR STDIN STDOUT")))
+  (context
+    (record PolytopeEngineContext)
+    (field activeAxisState
+      (type Word64)
+      (role high-plane-meta-matrix-horizon))
+    (field currentWordContext
+      (type Word64)
+      (mask "0xFFFF")
+      (role bounded-16-bit-word-footprint)))
+  (guardrails
+    (guard flat-hidden-registry
+      (statement "Machine-readable .omi .imo and .o files remain flat inside ./.omi/"))
+    (guard no-c-target-drift
+      (statement "C compilation targets are deferred until the canonical registry is established"))
+    (guard branchless-state
+      (statement "State transitions are algebraic 64-bit coordinate derivations"))))
