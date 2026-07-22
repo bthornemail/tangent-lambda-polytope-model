@@ -7,6 +7,14 @@ substrate-targets:
   declarations: "./.omi/polyhedral_domains.omi"
   definitions: "./.omi/polyhedral_vertices.imo"
   binary: "./.omi/tangent_lambda.o"
+proof-targets:
+  jurisdictions: "coq/PolyhedralJurisdictions.v"
+  transform: "coq/TangentLambdaTransform.v"
+  properties: "coq/PolyhedralProperties.v"
+  vertex-properties: "coq/PolyhedralVertexProperties.v"
+vertex-block-mappings:
+  substrate: "./.omi/polyhedral_vertices.imo"
+  balance-proof: "coq/PolyhedralVertexProperties.v"
 ---
 
 # Polyhedral Types - Closed Algebraic Forms

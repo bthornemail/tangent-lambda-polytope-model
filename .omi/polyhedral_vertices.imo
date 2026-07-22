@@ -118,4 +118,55 @@
         (solid octahedron))
       (vertex v8
         (constructor Dodecahedron_2)
-        (solid dodecahedron)))))
+        (solid dodecahedron))))
+  (triakis-tetrahedron
+    (space net-space)
+    (graph hypergraph)
+    (norm 4)
+    (horizon
+      (role norm-4-remote-horizon)
+      (consistency-slots "4320^4"))
+    (anchor-block
+      (count 12)
+      (role high-dimensional-horizon-anchors)))
+  (block-layout-invariants
+    (vertex-count tangent-tetrahedron
+      (constructor TangentTetrahedron)
+      (count 4)
+      (composition "2 Archimedean + 2 Catalan pairs")
+      (balanced true)
+      (modulus 4))
+    (vertex-count regular-tetrahedron
+      (constructor RegularTetrahedron)
+      (count 4)
+      (composition "4 Platonic base coordinates")
+      (balanced true)
+      (modulus 4))
+    (vertex-count stellated-tetrahedron
+      (constructor StellatedTetrahedron)
+      (count 8)
+      (composition "2 symmetrical octet rails")
+      (balanced true)
+      (modulus 4))
+    (vertex-count triakis-tetrahedron
+      (constructor TriakisTetrahedron)
+      (count 12)
+      (composition "4320^4 high-dimensional horizon anchors")
+      (balanced true)
+      (modulus 4))
+    (balance-property
+      (name isBalancedLayout)
+      (expr "(and (> vertexCount 0) (= (mod vertexCount 4) 0))")
+      (role balanced-non-overlapping-discrete-partition))
+    (discreteness
+      (shared-count tangent-regular
+        (count 4)
+        (left TangentTetrahedron)
+        (right RegularTetrahedron)
+        (admitted-equivalence true))
+      (unique-count stellated
+        (count 8)
+        (jurisdiction StellatedTetrahedron))
+      (unique-count triakis
+        (count 12)
+        (jurisdiction TriakisTetrahedron)))))
